@@ -144,7 +144,7 @@ class IncidentController extends Controller
             Yii::$app->mailer->compose()
                 ->setTo(Yii::$app->user->identity->email)
                 ->setFrom([Yii::$app->params['senderEmail'] => Yii::$app->params['senderName']])
-                ->setSubject('ECTVS incident received — ' . $report->reference_number)
+                ->setSubject('ECTRTS incident received — ' . $report->reference_number)
                 ->setTextBody("Your report was received.\nReference: {$report->reference_number}\n\nYou will be notified when the status changes.\n")
                 ->send();
 

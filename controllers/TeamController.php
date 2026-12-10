@@ -166,7 +166,7 @@ class TeamController extends Controller
                 $emailSent = (bool) Yii::$app->mailer->compose()
                     ->setTo($u->email)
                     ->setFrom([Yii::$app->params['senderEmail'] => Yii::$app->params['senderName']])
-                    ->setSubject('Your ECTVS password was reset')
+                    ->setSubject('Your ECTRTS password was reset')
                     ->setTextBody(
                         "Hello {$u->name},\n\n" .
                         "Your password has been reset by an administrator.\n" .

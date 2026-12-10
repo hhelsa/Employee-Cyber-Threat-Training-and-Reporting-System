@@ -9,13 +9,22 @@ if [ -n "${PORT:-}" ] && [ "$PORT" != "80" ]; then
     sed -ri "s/<VirtualHost \*:80>/<VirtualHost *:${PORT}>/" /etc/apache2/sites-available/000-default.conf
 fi
 
-# Local development mounts the source code, so vendor/ may be empty on first start.
-if [ ! -f vendor/autoload.php ] || [ composer.lock -nt vendor/autoload.php ]; then
+# Local development mounts the source code over the image, and keeps vendor/ in a volume.
+# (Re)install packages when vendor/ is missing or was installed from a different composer.lock.
+if [ ! -f vendor/autoload.php ] || ! cmp -s composer.lock vendor/.installed-composer.lock; then
     echo "[ectrts] Installing Composer packages..."
     if [ "${APP_ENV:-dev}" = "prod" ]; then
-        composer install --no-dev --no-interaction --no-progress --prefer-dist --optimize-autoloader
+        flags="--no-dev --optimize-autoloader"
     else
-        composer install --no-interaction --no-progress --prefer-dist
+        flags=""
+    fi
+    if composer install --no-interaction --no-progress --prefer-dist $flags; then
+        cp composer.lock vendor/.installed-composer.lock
+    elif [ -f vendor/autoload.php ]; then
+        echo "[ectrts] Composer install failed; continuing with the packages already installed." >&2
+    else
+        echo "[ectrts] Composer install failed and no packages are installed." >&2
+        exit 1
     fi
 fi
 

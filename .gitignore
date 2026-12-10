@@ -32,8 +32,6 @@ phpunit.phar
 tests/_output/*
 tests/_support/_generated
 
-#vagrant folder
-/.vagrant
 # runtime, generated assets, secrets and user uploads
 /runtime/*
 !/runtime/.gitignore

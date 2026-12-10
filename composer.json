@@ -1,22 +1,15 @@
 {
-    "name": "yiisoft/yii2-app-basic",
-    "description": "Yii 2 Basic Project Template",
+    "name": "ectrts/employee-cyber-threat-training-and-reporting-system",
+    "description": "Employee Cyber Threat Training and Reporting System (ECTRTS) for MTN Mobile Money Uganda — Yii2 + PostgreSQL",
     "keywords": [
         "yii2",
-        "framework",
-        "basic",
-        "project template"
+        "cybersecurity",
+        "security-awareness",
+        "phishing-simulation",
+        "incident-reporting"
     ],
-    "homepage": "https://www.yiiframework.com/",
     "type": "project",
     "license": "BSD-3-Clause",
-    "support": {
-        "issues": "https://github.com/yiisoft/yii2/issues?state=open",
-        "forum": "https://www.yiiframework.com/forum/",
-        "wiki": "https://www.yiiframework.com/wiki/",
-        "irc": "ircs://irc.libera.chat:6697/yii",
-        "source": "https://github.com/yiisoft/yii2"
-    },
     "minimum-stability": "stable",
     "require": {
         "php": ">=8.1",

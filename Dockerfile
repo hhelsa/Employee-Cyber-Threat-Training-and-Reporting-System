@@ -33,6 +33,7 @@ RUN composer install --no-dev --no-interaction --no-progress --prefer-dist --no-
 
 COPY . .
 RUN composer dump-autoload --no-dev --optimize \
+ && cp composer.lock vendor/.installed-composer.lock \
  && mkdir -p runtime web/assets \
  && chown -R www-data:www-data runtime web/assets
 

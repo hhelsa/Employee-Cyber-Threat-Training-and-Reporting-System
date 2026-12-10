@@ -1,0 +1,24 @@
+# Render Blueprint — see DEPLOY.md. Creates one free Docker web service.
+# The database is external (e.g. Neon): you will be asked for DATABASE_URL.
+services:
+  - type: web
+    name: ectrts
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /site/login
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: COOKIE_VALIDATION_KEY
+        generateValue: true
+      - key: APP_ENV
+        value: prod
+      - key: APP_DEBUG
+        value: "false"
+      - key: SEED_DEMO_DATA
+        value: "true"
+      - key: LOGIN_OTP
+        value: "false"
+      - key: MAILER_DSN
+        sync: false

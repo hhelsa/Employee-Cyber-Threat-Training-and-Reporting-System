@@ -46,7 +46,7 @@ $this->registerMetaTag(['name' => 'viewport', 'content' => 'width=device-width, 
 <footer class="ectvs-footer-public mt-auto">
     <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
         <span>&copy; <?= date('Y') ?> <?= Html::encode(Yii::$app->name) ?></span>
-        <span>Employee Cyber Threat Vigilance System</span>
+        <span>Built for MTN MoMo Uganda</span>
     </div>
 </footer>
 

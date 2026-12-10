@@ -49,7 +49,7 @@ class PasswordResetRequestForm extends Model
             $sent = (bool) Yii::$app->mailer->compose()
                 ->setTo($user->email)
                 ->setFrom([Yii::$app->params['senderEmail'] => Yii::$app->params['senderName']])
-                ->setSubject('Reset your ECTVS password')
+                ->setSubject('Reset your ECTRTS password')
                 ->setTextBody(
                     "Hello {$user->name},\n\n" .
                     "Use the link below to reset your password:\n{$url}\n\n" .
