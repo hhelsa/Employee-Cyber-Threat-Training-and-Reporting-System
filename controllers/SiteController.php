@@ -80,6 +80,10 @@ class SiteController extends Controller
             $user = $model->getIdentityUser();
             if ($user) {
                 $user->updateAttributes(['failed_login_attempts' => 0]);
+                // Optional second factor: emailed 6-digit code (LOGIN_OTP=true).
+                if (!empty(Yii::$app->params['loginOtp'])) {
+                    return $this->beginEmailOtp($user, (bool) $model->rememberMe);
+                }
                 Yii::$app->user->login($user, (bool) $model->rememberMe ? 3600 * 24 * 30 : 0);
                 $user->touchLastLogin();
                 Yii::$app->session->setFlash('success', 'Welcome back, ' . Yii::$app->formatter->asText($user->name) . '.');
@@ -199,7 +203,7 @@ class SiteController extends Controller
             $sent = Yii::$app->mailer->compose()
                 ->setTo($user->email)
                 ->setFrom([Yii::$app->params['senderEmail'] => Yii::$app->params['senderName']])
-                ->setSubject('Your ECTVS sign-in code')
+                ->setSubject('Your ECTRTS sign-in code')
                 ->setTextBody("Hello {$user->name},\n\nYour one-time sign-in code is: {$code}\n\nIt expires in 10 minutes.\n")
                 ->send();
         } catch (\Throwable $e) {
@@ -211,8 +215,8 @@ class SiteController extends Controller
             Yii::$app->session->setFlash('warning', 'Email could not be sent. If you use file transport, check that runtime/mail is writable. Use the code shown below in development.');
         }
 
-        if (YII_DEBUG) {
-            Yii::$app->session->addFlash('info', "Your sign-in code is {$code} (copy this exactly — 6 digits).");
+        if (!empty(Yii::$app->params['demoShowOtp'])) {
+            Yii::$app->session->addFlash('info', "Demo mode — your sign-in code is {$code}.");
         }
 
         $mailHint = '';

@@ -1,9 +1,64 @@
-version: '2'
+# Employee Cyber Threat Training and Reporting System — local development stack.
+#
+#   docker compose up --build
+#
+# App:      http://localhost:8080
+# Mailpit:  http://localhost:8025   (every email the app sends lands here)
+# Postgres: localhost:5432          (user/password/db from .env, defaults below)
+
 services:
-  php:
-    image: yiisoftware/yii2-php:7.4-apache
-    volumes:
-      - ~/.composer-docker/cache:/root/.composer/cache:delegated
-      - ./:/app:delegated
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
     ports:
-      - '8000:80'
+      - "${APP_PORT:-8080}:80"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: ${DB_NAME:-ectrts}
+      DB_USER: ${DB_USER:-ectrts}
+      DB_PASSWORD: ${DB_PASSWORD:-ectrts_dev_password}
+      MAILER_DSN: smtp://mailpit:1025
+      APP_URL: ${APP_URL:-http://localhost:8080}
+      APP_ENV: ${APP_ENV:-dev}
+      APP_DEBUG: ${APP_DEBUG:-true}
+    volumes:
+      # Live-edit the source code; keep vendor/ inside a volume (much faster on Windows/macOS).
+      - ./:/var/www/html
+      - vendor:/var/www/html/vendor
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:-ectrts}
+      POSTGRES_USER: ${DB_USER:-ectrts}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-ectrts_dev_password}
+    ports:
+      - "${DB_PORT_HOST:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "8025:8025"   # web UI
+      - "1025:1025"   # SMTP
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  vendor:

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a4112cd73d75da7d147b41b65c9e806f",
+    "content-hash": "9450add06bbd647e4f17e4d8c922b516",
     "packages": [
         {
             "name": "bower-asset/inputmask",

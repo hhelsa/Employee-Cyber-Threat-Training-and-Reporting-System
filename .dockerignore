@@ -1,0 +1,10 @@
+.git
+.env
+vendor
+runtime/*
+!runtime/.gitignore
+web/assets/*
+!web/assets/.gitignore
+docs/screenshots
+tests/_output
+*.zip

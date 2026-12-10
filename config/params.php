@@ -1,9 +1,15 @@
 <?php
 
+use app\components\Env;
+
 return [
-    'adminEmail' => 'admin@example.com',
-    'senderEmail' => 'noreply@example.com',
+    'adminEmail' => Env::get('ADMIN_EMAIL', 'admin@example.com'),
+    'senderEmail' => Env::get('MAIL_FROM', 'noreply@ectrts.example'),
     'senderName' => 'ECTRTS',
     // Public base URL of the web app, used for absolute links built from console commands.
-    'appUrl' => 'http://localhost:8080',
+    'appUrl' => rtrim(Env::get('APP_URL', 'http://localhost:8080'), '/'),
+    // LOGIN_OTP=true: require the emailed 6-digit code after the password (off by default).
+    'loginOtp' => Env::bool('LOGIN_OTP', false),
+    // DEMO_SHOW_OTP=true: also show that code on screen (for live demos only).
+    'demoShowOtp' => Env::bool('DEMO_SHOW_OTP', false),
 ];
