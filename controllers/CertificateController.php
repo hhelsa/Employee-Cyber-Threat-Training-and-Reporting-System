@@ -89,13 +89,18 @@ class CertificateController extends Controller
             return $this->redirect(['view', 'id' => $id]);
         }
 
+        // mPDF's default temp dir is inside vendor/, which the web server cannot write to.
+        $tempDir = Yii::getAlias('@runtime/mpdf');
+        \yii\helpers\FileHelper::createDirectory($tempDir);
+
         $mpdf = new \Mpdf\Mpdf([
+            'tempDir'     => $tempDir,
             'format'      => 'A4-L',
             'orientation' => 'L',
-            'margin_top'  => 20,
-            'margin_bottom' => 20,
-            'margin_left' => 20,
-            'margin_right' => 20,
+            'margin_top'  => 12,
+            'margin_bottom' => 12,
+            'margin_left' => 14,
+            'margin_right' => 14,
         ]);
 
         $html = $this->renderPartial('_pdf_template', ['cert' => $cert]);

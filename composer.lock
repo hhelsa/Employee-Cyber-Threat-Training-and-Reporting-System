@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9450add06bbd647e4f17e4d8c922b516",
+    "content-hash": "30bfa1b8c881f8e394b457c10979e149",
     "packages": [
         {
             "name": "bower-asset/inputmask",
@@ -581,6 +581,19 @@
                 }
             ],
             "time": "2026-08-11T10:17:44+00:00"
+        },
+        {
+            "name": "npm-asset/bootstrap-icons",
+            "version": "1.13.2",
+            "dist": {
+                "type": "tar",
+                "url": "https://registry.npmjs.org/bootstrap-icons/-/bootstrap-icons-1.13.2.tgz",
+                "shasum": "5f77e89f4bc80940185a3f1dab1b4878b9119b9c"
+            },
+            "type": "npm-asset",
+            "license": [
+                "MIT"
+            ]
         },
         {
             "name": "paragonie/random_compat",

@@ -34,7 +34,7 @@ class TrainingModule extends ActiveRecord
             [['content_type'], 'string'],
             [['status'], 'string'],
             [['video_url'], 'string', 'max' => 2048],
-            [['video_url'], 'url', 'defaultScheme' => 'https', 'enableIDN' => true, 'skipOnEmpty' => true],
+            [['video_url'], 'url', 'defaultScheme' => 'https', 'skipOnEmpty' => true],
             [['award_points', 'version'], 'integer'],
             [['pass_score_percent'], 'number'],
             [['expires_at'], 'safe'],
