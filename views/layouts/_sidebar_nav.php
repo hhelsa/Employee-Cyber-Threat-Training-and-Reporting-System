@@ -54,6 +54,12 @@ $navActive = static function (string $key) use ($c, $a): string {
         case 'admin-certs':
             $on = ($c === 'certificate');
             break;
+        case 'my-sims':
+            $on = ($c === 'email-simulation' && $a === 'my');
+            break;
+        case 'admin-sims':
+            $on = ($c === 'email-simulation' && $a !== 'my');
+            break;
         case 'profile':
             $on = ($c === 'profile');
             break;
@@ -72,6 +78,8 @@ if (!$u->isItStaff()) {
         'url' => ['/threat-update/index'], 'icon' => 'bi-shield-fill-exclamation'];
     $items[] = ['key' => 'my-certs', 'label' => 'My Certificates',
         'url' => ['/certificate/index'], 'icon' => 'bi-patch-check'];
+    $items[] = ['key' => 'my-sims', 'label' => 'Phishing Tests',
+        'url' => ['/email-simulation/my'], 'icon' => 'bi-envelope-exclamation'];
     $items[]=  ['key' => 'incident-my', 'label' => 'Incident Reporting', 'url' => ['/incident/my-reports'], 'icon' => 'bi-journal-text'];
 }
 
@@ -87,6 +95,8 @@ if ($u->isItStaff()) {
     $items[] = ['key' => 'admin-incidents', 'label' => 'Incident Reporting', 'url' => ['/admin/incidents'], 'icon' => 'bi-inboxes'];
     $items[] = ['key' => 'admin-threats', 'label' => 'Threat Updates',
         'url' => ['/threat-update/admin'], 'icon' => 'bi-shield-fill-exclamation'];
+    $items[] = ['key' => 'admin-sims', 'label' => 'Phishing Simulations',
+        'url' => ['/email-simulation/index'], 'icon' => 'bi-envelope-exclamation-fill'];
     $items[] = ['key' => 'admin-certs', 'label' => 'Certificates',
         'url' => ['/certificate/index'], 'icon' => 'bi-patch-check-fill'];
     $items[] = ['key' => 'team', 'label' => 'User Management', 'url' => ['/team/index'], 'icon' => 'bi-people'];

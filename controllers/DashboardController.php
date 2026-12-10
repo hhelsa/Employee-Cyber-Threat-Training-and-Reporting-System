@@ -84,6 +84,14 @@ class DashboardController extends Controller
                 'passRate' => $passRate,
 
                 'recentIncidents' => $recentIncidents,
+
+                'simStats' => \app\models\SimulationCampaign::stats(),
+                'simCampaigns' => \app\models\SimulationCampaign::find()->count(),
+                'recentCampaigns' => \app\models\SimulationCampaign::find()
+                    ->where(['status' => \app\models\SimulationCampaign::STATUS_COMPLETED])
+                    ->orderBy(['sent_at' => SORT_DESC])
+                    ->limit(3)
+                    ->all(),
             ]);
         }
 

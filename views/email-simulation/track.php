@@ -7,6 +7,8 @@
  */
 
 /** @var yii\web\View $this */
+/** @var string|null $campaignName */
+/** @var array|null $reportUrl */
 
 use yii\bootstrap5\Html;
 
@@ -81,6 +83,18 @@ $this->title = 'Security Alert — Phishing Simulation';
                 </div>
             </div>
         </div>
+
+        <?php if (!empty($reportUrl)): ?>
+            <div class="card ectvs-panel mb-4">
+                <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div class="small">
+                        <strong>Next time, report it instead of clicking.</strong>
+                        <?php if (!empty($campaignName)): ?><div class="text-muted">Simulation: <?= Html::encode($campaignName) ?></div><?php endif; ?>
+                    </div>
+                    <?= Html::a('<i class="bi bi-flag me-1"></i>Report this email', $reportUrl, ['class' => 'btn btn-sm btn-outline-success', 'encode' => false]) ?>
+                </div>
+            </div>
+        <?php endif; ?>
 
         <div class="text-center text-muted small">
             <i class="bi bi-info-circle me-1"></i>

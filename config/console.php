@@ -26,6 +26,20 @@ $config = [
             ],
         ],
         'db' => $db,
+        // Needed by commands that send email (e.g. simulation/send-due).
+        'mailer' => [
+            'class' => \yii\symfonymailer\Mailer::class,
+            'viewPath' => '@app/mail',
+            'useFileTransport' => true,
+            'fileTransportPath' => '@runtime/mail',
+        ],
+        // Lets console commands build absolute links (e.g. tracking links in simulation emails).
+        'urlManager' => [
+            'enablePrettyUrl' => true,
+            'showScriptName' => false,
+            'baseUrl' => '',
+            'hostInfo' => $params['appUrl'],
+        ],
     ],
     'params' => $params,
     /*

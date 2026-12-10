@@ -15,6 +15,9 @@
 /** @var int $quizAttemptsPassed */
 /** @var float $passRate */
 /** @var app\models\IncidentReport[] $recentIncidents */
+/** @var array $simStats */
+/** @var int $simCampaigns */
+/** @var app\models\SimulationCampaign[] $recentCampaigns */
 
 use yii\bootstrap5\Html;
 
@@ -39,6 +42,7 @@ $badgeFor = static function (string $status): string {
     <div class="d-flex flex-wrap gap-2">
         <?= Html::a('Incident queue', ['/admin/incidents'], ['class' => 'btn btn-outline-primary']) ?>
         <?= Html::a('Training resources', ['/admin/training'], ['class' => 'btn btn-outline-secondary']) ?>
+        <?= Html::a('Phishing simulations', ['/email-simulation/index'], ['class' => 'btn btn-outline-danger']) ?>
     </div>
 </div>
 
@@ -149,6 +153,36 @@ $badgeFor = static function (string $status): string {
             </div>
         </div>
     </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card ectvs-stat-card h-100 border-danger border-opacity-25">
+            <div class="card-body d-flex align-items-start gap-3">
+                <div class="ectvs-stat-icon bg-danger bg-opacity-10 text-danger">
+                    <i class="bi bi-envelope-exclamation"></i>
+                </div>
+                <div>
+                    <div class="small text-uppercase text-muted fw-semibold mb-1" style="letter-spacing: 0.06em;">Phishing click rate</div>
+                    <div class="ectvs-stat-value text-danger"><?= (float) $simStats['click_rate'] ?>%</div>
+                    <div class="small text-muted"><?= (int) $simStats['clicked'] ?> of <?= (int) $simStats['sent'] ?> simulated emails</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card ectvs-stat-card h-100">
+            <div class="card-body d-flex align-items-start gap-3">
+                <div class="ectvs-stat-icon bg-success bg-opacity-10 text-success">
+                    <i class="bi bi-flag"></i>
+                </div>
+                <div>
+                    <div class="small text-uppercase text-muted fw-semibold mb-1" style="letter-spacing: 0.06em;">Phishing reported</div>
+                    <div class="ectvs-stat-value"><?= (float) $simStats['report_rate'] ?>%</div>
+                    <div class="small text-muted"><?= (int) $simStats['reported'] ?> reports · <?= (int) $simCampaigns ?> campaigns</div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
 <div class="row g-3 g-lg-4">
@@ -236,6 +270,27 @@ $badgeFor = static function (string $status): string {
                         <span class="badge text-bg-success">Closed: <?= (int) $closedIncidents ?></span>
                     </div>
                 </div>
+            </div>
+        </div>
+
+        <div class="card ectvs-panel mb-4">
+            <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-envelope-exclamation me-2 text-danger"></i>Recent phishing simulations</span>
+                <?= Html::a('All', ['/email-simulation/index'], ['class' => 'small']) ?>
+            </div>
+            <div class="list-group list-group-flush">
+                <?php foreach ($recentCampaigns as $rc): $cs = \app\models\SimulationCampaign::stats((int) $rc->id); ?>
+                    <?= Html::a(
+                        '<div class="d-flex justify-content-between"><span class="fw-medium">' . Html::encode($rc->name) . '</span>'
+                        . '<span class="badge text-bg-danger">' . $cs['click_rate'] . '% clicked</span></div>'
+                        . '<div class="small text-muted">' . $cs['sent'] . ' sent · ' . $cs['reported'] . ' reported</div>',
+                        ['/email-simulation/results', 'id' => $rc->id],
+                        ['class' => 'list-group-item list-group-item-action', 'encode' => false]
+                    ) ?>
+                <?php endforeach; ?>
+                <?php if (!$recentCampaigns): ?>
+                    <div class="list-group-item text-muted small">No campaigns sent yet.</div>
+                <?php endif; ?>
             </div>
         </div>
     </div>
