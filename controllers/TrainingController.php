@@ -197,9 +197,11 @@ class TrainingController extends Controller
                 $enrolment->status = 'completed';
                 $enrolment->completed_at = new Expression('CURRENT_TIMESTAMP');
                 Yii::$app->session->remove('quizFeedback_' . $module->id);
-                Yii::$app->session->setFlash('success', 'Quiz passed.');
                 $enrolment->save(false);
-                return $this->redirect(['training/index']);
+                // Auto-generate certificate
+                \app\models\Certificate::generate($userId, $module->id);
+                Yii::$app->session->setFlash('success', 'Quiz passed! Your certificate has been issued — view it in My Certificates.');
+                return $this->redirect(['/certificate/index']);
             }
 
             $enrolment->status = 'in_progress';

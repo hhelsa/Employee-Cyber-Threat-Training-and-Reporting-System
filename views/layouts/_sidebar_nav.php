@@ -44,6 +44,16 @@ $navActive = static function (string $key) use ($c, $a): string {
         case 'admin-config':
             $on = ($c === 'admin' && $a === 'configuration');
             break;
+        case 'threat-updates':
+            $on = ($c === 'threat-update' && ($a === 'index' || $a === 'view'));
+            break;
+        case 'admin-threats':
+            $on = ($c === 'threat-update');
+            break;
+        case 'my-certs':
+        case 'admin-certs':
+            $on = ($c === 'certificate');
+            break;
         case 'profile':
             $on = ($c === 'profile');
             break;
@@ -58,6 +68,10 @@ $items = [
 if (!$u->isItStaff()) {
      $items[]=  ['key' => 'dashboard', 'label' => 'Dashboard', 'url' => ['/dashboard/index'], 'icon' => 'bi-speedometer2'];
     $items[]=  ['key' => 'training', 'label' => 'Training Resources', 'url' => ['/training/index'], 'icon' => 'bi-journal-bookmark'];
+    $items[] = ['key' => 'threat-updates', 'label' => 'Cyber Threat Updates',
+        'url' => ['/threat-update/index'], 'icon' => 'bi-shield-fill-exclamation'];
+    $items[] = ['key' => 'my-certs', 'label' => 'My Certificates',
+        'url' => ['/certificate/index'], 'icon' => 'bi-patch-check'];
     $items[]=  ['key' => 'incident-my', 'label' => 'Incident Reporting', 'url' => ['/incident/my-reports'], 'icon' => 'bi-journal-text'];
 }
 
@@ -71,6 +85,10 @@ if ($u->isItStaff()) {
     $items[]=  ['key' => 'dashboard', 'label' => 'Dashboard', 'url' => ['/dashboard/index'], 'icon' => 'bi-speedometer2'];
     $items[] = ['key' => 'admin-training', 'label' => 'Training Resources', 'url' => ['/admin/training'], 'icon' => 'bi-journal-plus'];
     $items[] = ['key' => 'admin-incidents', 'label' => 'Incident Reporting', 'url' => ['/admin/incidents'], 'icon' => 'bi-inboxes'];
+    $items[] = ['key' => 'admin-threats', 'label' => 'Threat Updates',
+        'url' => ['/threat-update/admin'], 'icon' => 'bi-shield-fill-exclamation'];
+    $items[] = ['key' => 'admin-certs', 'label' => 'Certificates',
+        'url' => ['/certificate/index'], 'icon' => 'bi-patch-check-fill'];
     $items[] = ['key' => 'team', 'label' => 'User Management', 'url' => ['/team/index'], 'icon' => 'bi-people'];
     $items[] = ['key' => 'admin-departments', 'label' => 'Departments', 'url' => ['/admin/departments'], 'icon' => 'bi-diagram-3'];
 }
@@ -79,7 +97,7 @@ if ($u->isItStaff()) {
 ?>
 <div class="px-3 py-3 border-bottom border-secondary border-opacity-25">
     <?= Html::a(Html::encode(Yii::$app->name), Url::to(['/dashboard/index']), ['class' => 'text-white text-decoration-none fw-bold fs-5']) ?>
-    <div class="small text-white-50 mt-1">Cyber threat vigilance</div>
+    <div class="small text-white-50 mt-1">Cyber Threat Training &amp; Reporting</div>
 </div>
 <ul class="nav flex-column ectvs-side-nav gap-1 px-2 py-3 flex-grow-1">
     <?php foreach ($items as $item): ?>

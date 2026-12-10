@@ -4,7 +4,6 @@
  * View: Phishing Simulation Track — Interactive Red-Flag Analysis
  * Change Request: UI/UX #15 — Interactive Phishing Simulations
  *
- * INSTRUCTIONS: Replace views/email-simulation/track.php with this file.
  */
 
 /** @var yii\web\View $this */

@@ -30,7 +30,10 @@ $this->params['breadcrumbs'][] = $this->title;
 
                 <div class="row g-3">
                     <div class="col-md-6">
-                        <?= $form->field($model, 'category')->dropDownList($model->categoryOptions(), ['prompt' => 'Select a category']) ?>
+                        <?= $form->field($model, 'category')->dropDownList(
+                            \app\models\IncidentReportForm::categories(),
+                            ['class' => 'form-select', 'prompt' => '— Select threat type —']
+                        ) ?>
                     </div>
                     <div class="col-md-6">
                         <?= $form->field($model, 'occurred_at')->input('datetime-local') ?>

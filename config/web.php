@@ -4,8 +4,8 @@ $params = require __DIR__ . '/params.php';
 $db = require __DIR__ . '/db.php';
 
 $config = [
-    'id' => 'ectvs',
-    'name' => 'ECTVS',
+    'id' => 'ectrts',
+    'name' => 'Employee Cyber Threat Training and Reporting System',
     'basePath' => dirname(__DIR__),
     'bootstrap' => ['log'],
     'aliases' => [

@@ -21,6 +21,7 @@ class IncidentReportForm extends Model
     {
         return [
             [['category', 'description', 'occurred_at'], 'required'],
+            ['category', 'in', 'range' => array_keys(self::categories())],
             ['description', 'string', 'min' => 10],
             ['occurred_at', 'datetime', 'format' => 'php:Y-m-d\TH:i'],
             [
@@ -45,17 +46,26 @@ class IncidentReportForm extends Model
         ];
     }
 
-    public function categoryOptions(): array
+    public static function categories(): array
     {
         return [
-            'phishing' => 'Phishing / suspicious email',
-            'malware' => 'Malware or infected device',
-            'data_leak' => 'Data exposure or leak',
-            'unauthorized_access' => 'Unauthorized access',
-            'lost_device' => 'Lost or stolen device',
-            'policy' => 'Policy violation',
-            'other' => 'Other',
+            'phishing'           => 'Phishing',
+            'smishing'           => 'Smishing',
+            'whaling'            => 'Whaling',
+            'insider_threat'     => 'Insider Threat',
+            'malware'            => 'Malware',
+            'credential_theft'   => 'Credential Theft',
+            'suspicious_link'    => 'Suspicious Link',
+            'data_leakage'       => 'Data Leakage',
+            'unauthorized_access'=> 'Unauthorized Access',
+            'other'              => 'Other',
         ];
+    }
+
+    /** Kept for existing callers; same list as {@see categories()}. */
+    public function categoryOptions(): array
+    {
+        return self::categories();
     }
 
     public function saveReport(): ?IncidentReport
